@@ -18,7 +18,8 @@
     "homepage": "https://github.com/evannorton/discord-wizard#readme",
     "dependencies": {
         "discord.js": "^12.0.2",
-        "dotenv": "^8.2.0"
+        "dotenv": "^8.2.0",
+        "node-fetch": "^2.6.0"
     },
     "devDependencies": {
         "nodemon": "^2.0.2"
