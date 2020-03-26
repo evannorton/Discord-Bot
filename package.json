@@ -3,7 +3,6 @@
     "version": "1.0.0",
     "description": "Discord bot for RetroMMO",
     "private": true,
-    "main": "index.js",
     "scripts": {
         "dev": "node app"
     },
