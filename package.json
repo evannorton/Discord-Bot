@@ -4,7 +4,9 @@
     "description": "Discord bot for RetroMMO",
     "private": true,
     "main": "index.js",
-    "scripts": {},
+    "scripts": {
+        "dev": "node app"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/evannorton/discord-wizard.git"
@@ -14,5 +16,8 @@
     "bugs": {
         "url": "https://github.com/evannorton/discord-wizard/issues"
     },
-    "homepage": "https://github.com/evannorton/discord-wizard#readme"
+    "homepage": "https://github.com/evannorton/discord-wizard#readme",
+    "dependencies": {
+        "dotenv": "^8.2.0"
+    }
 }
