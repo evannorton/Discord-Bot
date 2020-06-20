@@ -4,8 +4,17 @@ const fetch = require('node-fetch');
 
 config();
 
+const channelIDs = {
+    moderatorsText: "630936005360222218",
+    moderatorsVoice: "705127195483570237"
+};
+
 const roleIDs = {
     streamNotifications: "576866834897436703"
+};
+
+const userIDs = {
+    discordWizard: "576868965306073090"
 };
 
 const client = new Client;
@@ -15,23 +24,61 @@ client.on("ready", () => {
 });
 
 client.on("message", async (message) => {
-    switch (message.content) {
-        case "!silktime":
-            const lastPostDate = new Date((await (await fetch("http://silkgames.com/blog/wp-json/wp/v2/posts")).json())[0].date);
-            const now = new Date;
-            const days = Math.floor((now.getTime() - lastPostDate.getTime()) / (1000 * 3600 * 24));
-            await message.channel.send(`It has been ${days} days since the last official Silk Games blog post.`);
-            break;
-        case "!sn":
-            const hasRole = message.member.roles.cache.has(roleIDs.streamNotifications);
-            if (hasRole) {
-                await message.member.roles.remove(roleIDs.streamNotifications);
+    if (message.content.indexOf("!clear") === 0) {
+        if (message.member.hasPermission("MANAGE_MESSAGES")) {
+            const arg = message.content.substring(7);
+            const amount = Number(arg);
+            const messages = await message.channel.messages.fetch();
+            if (isNaN(amount)) {
+                client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: "${arg}".`);
+            }
+            else if (amount > messages.size) {
+                client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} attempted to deleted the last ${amount} messages from the "${message.channel.toString()}" channel using the \`!clear\` command, but the maximum amount messages that can be deleted with one command is ${messages.size}.`);
             }
             else {
-                await message.member.roles.add(roleIDs.streamNotifications);
+                let i = 0;
+                const discordWizardMessages = [];
+                messages.forEach((message, key) => {
+                    if (i <= amount) {
+                        if (message.member.id === userIDs.discordWizard) {
+                            discordWizardMessages.push(message);
+                        }
+                        else {
+                            message.delete();
+                        }
+                    }
+                    i++;
+                });
+                const pieces = [`${message.author.toString()} deleted the last ${amount} ${amount === 1 ? "message" : "messages"} from the ${message.channel.toString()} channel using the \`!clear\` command`];
+                if (discordWizardMessages.length > 0) {
+                    pieces.push(`, excluding ${discordWizardMessages.length} messages from ${client.users.cache.get(userIDs.discordWizard).toString()}.`);
+                }
+                else {
+                    pieces.push(".");
+                }
+                client.channels.cache.get(channelIDs.moderatorsText).send(pieces.join(""));
             }
-            await message.channel.send(`${message.member.displayName} has toggled stream notifications ${hasRole ? "off" : "on"}.`);
-            break;
+        }
+    }
+    else {
+        switch (message.content) {
+            case "!silktime":
+                const lastPostDate = new Date((await (await fetch("http://silkgames.com/blog/wp-json/wp/v2/posts")).json())[0].date);
+                const now = new Date;
+                const days = Math.floor((now.getTime() - lastPostDate.getTime()) / (1000 * 3600 * 24));
+                await message.channel.send(`It has been ${days} days since the last official Silk Games blog post.`);
+                break;
+            case "!sn":
+                const hasRole = message.member.roles.cache.has(roleIDs.streamNotifications);
+                if (hasRole) {
+                    await message.member.roles.remove(roleIDs.streamNotifications);
+                }
+                else {
+                    await message.member.roles.add(roleIDs.streamNotifications);
+                }
+                await message.channel.send(`${message.member.displayName} has toggled stream notifications ${hasRole ? "off" : "on"}.`);
+                break;
+        }
     }
 });
 
