@@ -8,21 +8,6 @@ const roleIDs = {
     streamNotifications: "576866834897436703"
 };
 
-const selfDestruct = (message) => {
-    const { content } = message;
-    let i = 5;
-    const interval = setInterval(async () => {
-        if (i === 0) {
-            clearInterval(interval);
-            await message.delete();
-        }
-        else {
-            await message.edit(`${content}\nThis message will self-destruct in ${i} second${i === 1 ? "" : "s"}.`);
-        }
-        i--;
-    }, 1000);
-};
-
 const client = new Client;
 
 client.on("ready", () => {
@@ -39,8 +24,7 @@ client.on("message", async (message) => {
             else {
                 await message.member.roles.add(roleIDs.streamNotifications);
             }
-            await message.delete();
-            selfDestruct(await message.channel.send(`${message.member.displayName} has toggled stream notifications ${hasRole ? "off" : "on"}.`));
+            await message.channel.send(`${message.member.displayName} has toggled stream notifications ${hasRole ? "off" : "on"}.`);
             break;
         case "!silktime":
             const lastPostDate = new Date((await (await fetch("http://silkgames.com/blog/wp-json/wp/v2/posts")).json())[0].date);
