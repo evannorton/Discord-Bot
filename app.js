@@ -30,7 +30,7 @@ client.on("message", async (message) => {
             const amount = Number(arg);
             const messages = await message.channel.messages.fetch();
             if (isNaN(amount)) {
-                client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: "${arg}".`);
+                client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: \`${arg}\`.`);
             }
             else if (amount > messages.size) {
                 client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} attempted to deleted the last ${amount} messages from the "${message.channel.toString()}" channel using the \`!clear\` command, but the maximum amount messages that can be deleted with one command is ${messages.size}.`);
