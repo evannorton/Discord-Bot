@@ -27,7 +27,7 @@ client.on("message", async (message) => {
     if (message.content.indexOf("!clear") === 0) {
         if (message.member.hasPermission("MANAGE_MESSAGES")) {
             const arg = message.content.substring(7);
-            const amount = Number(arg);
+            const amount = parseInt(arg);
             const messages = await message.channel.messages.fetch();
             if (isNaN(amount)) {
                 client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: \`${arg}\`.`);
