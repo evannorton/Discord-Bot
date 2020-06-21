@@ -4,7 +4,8 @@
     "description": "Discord bot for RetroMMO",
     "private": true,
     "scripts": {
-        "dev": "nodemon --delay 1 --watch ./app.js ./app.js\""
+        "dev": "nodemon --delay 1 --watch ./app.js ./app.js\"",
+        "start": "node app"
     },
     "repository": {
         "type": "git",
