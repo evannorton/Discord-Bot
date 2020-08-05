@@ -76,7 +76,7 @@ client.on("message", async (message) => {
                 else {
                     await message.member.roles.add(roleIDs.streamNotifications);
                 }
-                await message.channel.send(`${message.member.displayName} has toggled stream notifications ${hasRole ? "off" : "on"}.`);
+                await message.channel.send(`${message.author.toString()} has toggled stream notifications ${hasRole ? "off" : "on"}.`);
                 break;
         }
     }
