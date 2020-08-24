@@ -29,7 +29,7 @@ client.on("message", async (message) => {
             const arg = message.content.substring(7);
             const amount = parseInt(arg);
             const messages = await message.channel.messages.fetch();
-            if (amount <= 0) {
+            if (isNaN(amount) || amount <= 0) {
                 client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: \`${arg}\`.`);
             }
             else if (amount > messages.size) {
