@@ -23,6 +23,34 @@ client.on("ready", () => {
     console.log(`Logged in as ${client.user.tag}!`);
 });
 
+client.on("guildMemberRemove", (member) => {
+    const phrases = [
+        "I didn't like them much anyway.",
+        "Good riddance.",
+        "Finally.",
+        "I'm sure they'll be back soon.",
+        "I guess I'll just go fuck myself.",
+        "I cry.",
+        "I don't miss them.",
+        "I miss them.",
+        "I will have forgotten about them by next week.",
+        "Poggers.",
+        "That is not very poggers.",
+        `${member.user.toString()} is not Blossom.`,
+        "Let's talk shit about them.",
+        "Noob.",
+        "I guess they just couldn't handle the sauce.",
+        "It's all Evan's fault.",
+        "Party!!",
+        "Epic bruh moment.",
+        "Ripperoni.",
+        "F.",
+        "Goodbye, my kitten.",
+        "UwU OwO."
+    ];
+    client.channels.cache.get(channelIDs.moderatorsText).send(`${member.user.toString()} has left the server. ${phrases[Math.floor(Math.random() * phrases.length)]}`);
+});
+
 client.on("message", async (message) => {
     if (message.content.indexOf("!clear") === 0) {
         if (message.member.hasPermission("MANAGE_MESSAGES")) {
