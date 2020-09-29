@@ -42,7 +42,6 @@ client.on("guildMemberRemove", (member) => {
         "I guess they just couldn't handle the sauce.",
         "It's all Evan's fault.",
         "Party!!",
-        "Epic bruh moment.",
         "Ripperoni.",
         "F.",
         "Goodbye, my kitten.",
