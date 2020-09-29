@@ -36,7 +36,7 @@ client.on("guildMemberRemove", (member) => {
         "I will have forgotten about them by next week.",
         "Poggers.",
         "That is not very poggers.",
-        `${member.user.toString()} is not Blossom.`,
+        `${member.user.tag} is not Blossom.`,
         "Let's talk shit about them.",
         "Noob.",
         "I guess they just couldn't handle the sauce.",
@@ -47,7 +47,7 @@ client.on("guildMemberRemove", (member) => {
         "Goodbye, my kitten.",
         "UwU OwO."
     ];
-    client.channels.cache.get(channelIDs.moderatorsText).send(`${member.user.toString()} has left the server. ${phrases[Math.floor(Math.random() * phrases.length)]}`);
+    client.channels.cache.get(channelIDs.moderatorsText).send(`${member.user.tag)} has left the server. ${phrases[Math.floor(Math.random() * phrases.length)]}`);
 });
 
 client.on("message", async (message) => {
