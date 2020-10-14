@@ -39,7 +39,6 @@ client.on("guildMemberRemove", (member) => {
         `${member.user.tag} is not Blossom.`,
         "Let's talk shit about them.",
         "Noob.",
-        "I guess they just couldn't handle the sauce.",
         "It's all Evan's fault.",
         "Party!!",
         "Ripperoni.",
