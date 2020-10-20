@@ -36,11 +36,13 @@ client.on("ready", () => {
                 const hasRole = member.roles.cache.has(roleIDs.supporter);
                 if (isSupporter && hasRole === false) {
                     member.roles.add(roleIDs.supporter).catch((e) => {
+                        console.log("add");
                         console.log(e);
                     });
                 }
                 else if (isSupporter === false && hasRole) {
                     member.roles.remove(roleIDs.supporter).catch((e) => {
+                        console.log("remove");
                         console.log(e);
                     });
                 }
