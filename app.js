@@ -35,10 +35,10 @@ client.on("ready", () => {
                 const isSupporter = member.roles.cache.has(roleIDs.patreon) || member.roles.cache.has(roleIDs.serverBooster) || member.roles.cache.has(roleIDs.twitchSubscriber);
                 const hasRole = member.roles.cache.has(roleIDs.supporter);
                 if (isSupporter && hasRole === false) {
-                    message.member.roles.add(roleIDs.supporter);
+                    member.roles.add(roleIDs.supporter);
                 }
                 else if (isSupporter === false && hasRole) {
-                    message.member.roles.remove(roleIDs.supporter);
+                    member.roles.remove(roleIDs.supporter);
                 }
             });
         });
