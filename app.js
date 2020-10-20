@@ -35,12 +35,18 @@ client.on("ready", () => {
                 const isSupporter = member.roles.cache.has(roleIDs.patreonPatron) || member.roles.cache.has(roleIDs.serverBooster) || member.roles.cache.has(roleIDs.twitchSubscriber);
                 const hasRole = member.roles.cache.has(roleIDs.supporter);
                 if (isSupporter && hasRole === false) {
-                    member.roles.add(roleIDs.supporter);
+                    member.roles.add(roleIDs.supporter).catch((e) => {
+                        console.log(e);
+                    });
                 }
                 else if (isSupporter === false && hasRole) {
-                    member.roles.remove(roleIDs.supporter);
+                    member.roles.remove(roleIDs.supporter).catch((e) => {
+                        console.log(e);
+                    });
                 }
             });
+        }).catch((e) => {
+            console.log(e);
         });
     }, 60000);
 });
