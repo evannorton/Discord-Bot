@@ -4,13 +4,21 @@ const fetch = require('node-fetch');
 
 config();
 
+const guildIDs = {
+    retrommo: "543159733821898773"
+};
+
 const channelIDs = {
     moderatorsText: "630936005360222218",
     moderatorsVoice: "705127195483570237"
 };
 
 const roleIDs = {
-    streamNotifications: "576866834897436703"
+    patron: "750219394138898542",
+    serverBooster: "676649510566363138",
+    streamNotifications: "576866834897436703",
+    supporter: "768130059944067072",
+    twitchSubscriber: "723171903061360650"
 };
 
 const userIDs = {
@@ -21,6 +29,20 @@ const client = new Client;
 
 client.on("ready", () => {
     console.log(`Logged in as ${client.user.tag}!`);
+    setInterval(() => {
+        client.guilds.cache.get(guildIDs.retrommo).members.fetch().then((members) => {
+            members.forEach((member) => {
+                const isSupporter = member.roles.cache.has(roleIDs.patreon) || member.roles.cache.has(roleIDs.serverBooster) || member.roles.cache.has(roleIDs.twitchSubscriber);
+                const hasRole = member.roles.cache.has(roleIDs.supporter);
+                if (isSupporter && hasRole === false) {
+                    await message.member.roles.add(roleIDs.supporter);
+                }
+                else if (isSupporter === false && hasRole) {
+                    await message.member.roles.remove(roleIDs.supporter);
+                }
+            });
+        });
+    }, 60000);
 });
 
 client.on("guildMemberRemove", (member) => {
