@@ -14,7 +14,7 @@ const channelIDs = {
 };
 
 const roleIDs = {
-    patron: "750219394138898542",
+    patreonPatron: "750219394138898542",
     serverBooster: "676649510566363138",
     streamNotifications: "576866834897436703",
     supporter: "768130059944067072",
@@ -32,7 +32,7 @@ client.on("ready", () => {
     setInterval(() => {
         client.guilds.cache.get(guildIDs.retrommo).members.fetch().then((members) => {
             members.forEach((member) => {
-                const isSupporter = member.roles.cache.has(roleIDs.patreon) || member.roles.cache.has(roleIDs.serverBooster) || member.roles.cache.has(roleIDs.twitchSubscriber);
+                const isSupporter = member.roles.cache.has(roleIDs.patreonPatron) || member.roles.cache.has(roleIDs.serverBooster) || member.roles.cache.has(roleIDs.twitchSubscriber);
                 const hasRole = member.roles.cache.has(roleIDs.supporter);
                 if (isSupporter && hasRole === false) {
                     member.roles.add(roleIDs.supporter);
