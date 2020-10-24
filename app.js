@@ -73,7 +73,8 @@ client.on("guildMemberRemove", (member) => {
         "Ripperoni.",
         "F.",
         "Goodbye, my kitten.",
-        "UwU."
+        "UwU.",
+        "Wide paladin cries."
     ];
     client.channels.cache.get(channelIDs.moderatorsText).send(`${member.user.tag} has left the server. ${phrases[Math.floor(Math.random() * phrases.length)]}`);
 });
