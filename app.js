@@ -1,4 +1,4 @@
-const { Client } = require("discord.js");
+const { Client, Intents } = require("discord.js");
 const { config } = require("dotenv");
 const fetch = require('node-fetch');
 
@@ -25,7 +25,14 @@ const userIDs = {
     discordWizard: "576868965306073090"
 };
 
-const client = new Client;
+const client = new Client({
+    ws: {
+        intents: new Intents([
+            Intents.NON_PRIVILEGED, // include all non-privileged intents, would be better to specify which ones you actually need
+            "GUILD_MEMBERS", // lets you request guild members (i.e. fixes the issue)
+        ])
+    }
+});
 
 client.on("ready", () => {
     console.log(`Logged in as ${client.user.tag}!`);
