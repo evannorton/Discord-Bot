@@ -9,6 +9,7 @@ const guildIDs = {
 };
 
 const channelIDs = {
+    cya: "795901972673986560",
     moderatorsText: "630936005360222218",
     moderatorsVoice: "705127195483570237"
 };
@@ -83,7 +84,7 @@ client.on("guildMemberRemove", (member) => {
         "UwU.",
         "Wide paladin cries."
     ];
-    client.channels.cache.get(channelIDs.moderatorsText).send(`${member.user.tag} has left the server. ${phrases[Math.floor(Math.random() * phrases.length)]}`);
+    client.channels.cache.get(channelIDs.cya).send(`${member.user.tag} has left the server.`);
 });
 
 client.on("message", async (message) => {
