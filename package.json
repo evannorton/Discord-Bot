@@ -20,7 +20,11 @@
     "dependencies": {
         "discord.js": "^12.2.0",
         "dotenv": "^8.2.0",
-        "node-fetch": "^2.6.0"
+        "mysql2": "^2.2.5",
+        "node-fetch": "^2.6.0",
+        "sequelize": "^6.6.2",
+        "sequelize-auto": "^0.8.2",
+        "stripe": "^8.148.0"
     },
     "devDependencies": {
         "nodemon": "^2.0.4"
