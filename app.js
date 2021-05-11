@@ -78,7 +78,7 @@ client.on("message", async (message) => {
             else {
                 let i = 0;
                 const discordWizardMessages = [];
-                messages.forEach((message, key) => {
+                messages.forEach((message) => {
                     if (i <= amount) {
                         if (message.member.id === userIDs.discordWizard) {
                             discordWizardMessages.push(message);
