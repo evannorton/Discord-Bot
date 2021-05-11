@@ -60,30 +60,6 @@ client.on("ready", () => {
 });
 
 client.on("guildMemberRemove", (member) => {
-    const phrases = [
-        "I didn't like them much anyway.",
-        "Good riddance.",
-        "Finally.",
-        "I'm sure they'll be back soon.",
-        "I guess I'll just go fuck myself.",
-        "I cry.",
-        "I don't miss them.",
-        "Boop.",
-        "I miss them.",
-        "I will have forgotten about them by next week.",
-        "Poggers.",
-        "That is not very poggers.",
-        `${member.user.tag} is not Blossom.`,
-        "Let's talk shit about them.",
-        "Noob.",
-        "It's all Evan's fault.",
-        "Party!!",
-        "Ripperoni.",
-        "F.",
-        "Goodbye, my kitten.",
-        "UwU.",
-        "Wide paladin cries."
-    ];
     client.channels.cache.get(channelIDs.cya).send(`${member.user.tag} has left the server.`);
 });
 
@@ -124,26 +100,6 @@ client.on("message", async (message) => {
             }
         }
     }
-//     else {
-//         switch (message.content) {
-//             case "!silktime":
-//                 const lastPostDate = new Date((await (await fetch("http://silkgames.com/blog/wp-json/wp/v2/posts")).json())[0].date);
-//                 const now = new Date;
-//                 const days = Math.floor((now.getTime() - lastPostDate.getTime()) / (1000 * 3600 * 24));
-//                 await message.channel.send(`It has been ${days} ${days === 1 ? "day" : "days"} since the last official Silk Games blog post.`);
-//                 break;
-//             case "!sn":
-//                 const hasRole = message.member.roles.cache.has(roleIDs.streamNotifications);
-//                 if (hasRole) {
-//                     await message.member.roles.remove(roleIDs.streamNotifications);
-//                 }
-//                 else {
-//                     await message.member.roles.add(roleIDs.streamNotifications);
-//                 }
-//                 await message.channel.send(`${message.author.toString()} has toggled stream notifications ${hasRole ? "off" : "on"}.`);
-//                 break;
-//         }
-//     }
 });
 
 client.login(process.env.token);
