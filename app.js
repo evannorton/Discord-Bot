@@ -24,8 +24,8 @@ const app = async () => {
         patreonPatron: "750219394138898542",
         serverBooster: "676649510566363138",
         streamNotifications: "576866834897436703",
-        supporter: "1034718169388040212",
-        twitchSubscriber: "723171903061360650"
+        supporter: "768130059944067072",
+        twitchSubscriber: "1034718169388040212"
     };
 
     const userIDs = {
