@@ -61,9 +61,9 @@ const app = async () => {
 
     client.on("ready", async () => {
         console.log(`Logged in as ${client.user.tag}!`);
-        setInterval(async () => {
+        const intervalFunc = async () => {
             const members = await client.guilds.cache.get(guildIDs.retrommo).members.fetch();
-            members.forEach(async (member) => {
+            for (const [, member] of members) {
                 const user = await sequelize.models["users"].findOne({
                     where: {
                         discordID: member.id
@@ -107,8 +107,10 @@ const app = async () => {
                         console.log(e);
                     });
                 }
-            });
-        }, 300000);
+            };
+        };
+        intervalFunc();
+        setInterval(intervalFunc, 300000);
     });
 
     client.on("guildMemberRemove", (member) => {
