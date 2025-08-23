@@ -1,7 +1,7 @@
 {
-    "name": "discord-wizard",
+    "name": "discord-bot",
     "version": "1.0.0",
-    "description": "Discord bot for RetroMMO",
+    "description": "Discord bot for Evan's server",
     "private": true,
     "scripts": {
         "dev": "nodemon --delay 1 --watch ./app.js ./app.js\"",
@@ -9,14 +9,14 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/evannorton/discord-wizard.git"
+        "url": "git+https://github.com/evannorton/discord-bot.git"
     },
     "author": "Evan Norton",
     "license": "UNLICENSED",
     "bugs": {
-        "url": "https://github.com/evannorton/discord-wizard/issues"
+        "url": "https://github.com/evannorton/discord-bot/issues"
     },
-    "homepage": "https://github.com/evannorton/discord-wizard#readme",
+    "homepage": "https://github.com/evannorton/discord-bot#readme",
     "engines": {
         "npm": "8.3.1",
         "node": "16.14.0"
