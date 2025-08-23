@@ -16,7 +16,8 @@ const app = async () => {
     const channelIDs = {
         cya: "795901972673986560",
         moderatorsText: "630936005360222218",
-        moderatorsVoice: "705127195483570237"
+        moderatorsVoice: "705127195483570237",
+        moderatorsCommands: "802454387623985164"
     };
 
     const roleIDs = {
@@ -124,10 +125,10 @@ const app = async () => {
                 const amount = parseInt(arg);
                 const messages = await message.channel.messages.fetch();
                 if (isNaN(amount) || amount <= 0) {
-                    client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: \`${arg}\`.`);
+                    client.channels.cache.get(channelIDs.moderatorsCommands).send(`${message.author.toString()} executed the \`!clear\` command with an invalid amount: \`${arg}\`.`);
                 }
                 else if (amount > messages.size) {
-                    client.channels.cache.get(channelIDs.moderatorsText).send(`${message.author.toString()} attempted to deleted the last ${amount} messages from the "${message.channel.toString()}" channel using the \`!clear\` command, but the maximum amount messages that can be deleted with one command is ${messages.size}.`);
+                    client.channels.cache.get(channelIDs.moderatorsCommands).send(`${message.author.toString()} attempted to deleted the last ${amount} messages from the "${message.channel.toString()}" channel using the \`!clear\` command, but the maximum amount messages that can be deleted with one command is ${messages.size}.`);
                 }
                 else {
                     let i = 0;
@@ -150,7 +151,7 @@ const app = async () => {
                     else {
                         pieces.push(".");
                     }
-                    client.channels.cache.get(channelIDs.moderatorsText).send(pieces.join(""));
+                    client.channels.cache.get(channelIDs.moderatorsCommands).send(pieces.join(""));
                 }
             }
         }
