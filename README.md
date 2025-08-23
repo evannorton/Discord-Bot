@@ -1,2 +1,1 @@
-# Discord-Wizard
-Discord bot for RetroMMO
+# Discord-Bot
