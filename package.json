@@ -28,7 +28,7 @@
         "node-fetch": "2.6.0",
         "sequelize": "6.17.0",
         "sequelize-auto": "0.8.2",
-        "stripe": "10.0.0"
+        "stripe": "12.18.0"
     },
     "devDependencies": {
         "nodemon": "^2.0.4"
